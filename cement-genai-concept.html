@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GenAI for Cement Operations — Concept, Components & Benefits</title>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel:#121834;
+      --muted:#8ea0ff;
+      --text:#e9edff;
+      --accent:#7aa2ff;
+      --chip:#1b2450;
+      --ok:#3ddc97;
+      --warn:#ffd166;
+      --bad:#ef476f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, #233067 0%, var(--bg) 55%) fixed;
+      color: var(--text);
+      line-height:1.5;
+    }
+    header{
+      padding: 56px 20px 24px;
+      text-align:center;
+    }
+    .title{
+      font-weight:800;
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: .5px;
+      margin: 0 0 6px;
+    }
+    .subtitle{
+      font-size: clamp(14px, 2.2vw, 18px);
+      color: var(--muted);
+      margin:0;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .card h3{
+      margin-top: 0;
+      font-size: 18px;
+      letter-spacing:.3px;
+    }
+    .badge{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing:.3px;
+      border:1px solid rgba(255,255,255,.06);
+    }
+    ul{padding-left: 18px;margin:10px 0}
+    li{margin: 4px 0}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;background:#0f1633;border:1px solid rgba(255,255,255,.06);
+      margin:6px 6px 0 0;font-size:13px;color:#cfd7ff
+    }
+    .kpis{
+      display:flex; flex-wrap: wrap; gap:10px; margin-top:6px;
+    }
+    .diagram{
+      width:100%; height:260px; background: #0f1633; border:1px solid rgba(255,255,255,.08);
+      border-radius:12px; position:relative; overflow:hidden;
+    }
+    .diagram svg{width:100%; height:100%}
+    .legend {display:flex; gap:12px; flex-wrap:wrap; margin-top:8px}
+    .legend span{font-size:12px; color:#c9d3ff}
+    .legend .dot{width:10px;height:10px;border-radius:50%; display:inline-block; margin-right:6px}
+    .cta{
+      text-align:center; padding: 12px 20px 40px;
+    }
+    .btn{
+      display:inline-block; background: var(--accent); color:#081126;
+      padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:700; box-shadow: 0 8px 20px rgba(122,162,255,.35)
+    }
+    .twocol{grid-column: span 12}
+    @media(min-width: 860px){
+      .twocol{grid-column: span 6}
+    }
+    .callout{
+      background: linear-gradient(180deg, rgba(61,220,151,.1), rgba(61,220,151,.08));
+      border:1px solid rgba(61,220,151,.35);
+      color:#d8ffef
+    }
+    .muted{color:#aab6ff}
+    footer{color:#9fb0ff55; text-align:center; padding: 24px 12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">JK Cement Challenge · Gen AI Exchange Hackathon</div>
+    <h1 class="title">Optimizing Cement Operations with Generative AI</h1>
+    <p class="subtitle">End-to-end, explainable, GenAI-powered decision support for grinding, clinkerization, quality, and utilities.</p>
+  </header>
+
+  <section class="grid">
+    <div class="card twocol">
+      <h3>Concept</h3>
+      <p>
+        A unified platform that turns siloed plant data into a <b>self-optimizing ecosystem</b>:
+        instrument operations with the <b>right KPIs</b>, connect stages to find <b>root causes</b>,
+        and apply a <b>hybrid AI stack</b>—rule-based, forecasting, prescriptive, and Generative AI reasoning—to deliver
+        real-time recommendations operators can trust.
+      </p>
+      <div class="kpis">
+        <span class="pill">KPI Design</span>
+        <span class="pill">Cross-Stage Optimization</span>
+        <span class="pill">Root-Cause Analysis</span>
+        <span class="pill">What‑If Simulation</span>
+        <span class="pill">Prescriptive Actions</span>
+        <span class="pill">GenAI Explanations</span>
+      </div>
+    </div>
+
+    <div class="card twocol">
+      <h3>High-Level Architecture</h3>
+      <div class="diagram" role="img" aria-label="High level architecture diagram">
+        <!-- Inline SVG so the file is self-contained -->
+        <svg viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#6da8ff" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#a0b7ff" stop-opacity=".9"/>
+            </linearGradient>
+          </defs>
+          <!-- Data Sources -->
+          <rect x="20" y="40" width="170" height="60" rx="10" fill="#1b2450" stroke="#263168" />
+          <text x="105" y="75" fill="#cfe0ff" font-size="14" text-anchor="middle">Sensors / SCADA</text>
+
+          <rect x="20" y="130" width="170" height="60" rx="10" fill="#1b2450" stroke="#263168" />
+          <text x="105" y="165" fill="#cfe0ff" font-size="14" text-anchor="middle">LIMS / Quality / Vision</text>
+
+          <!-- Ingest / Store -->
+          <rect x="210" y="40" width="180" height="60" rx="10" fill="#142050" stroke="#2c3970"/>
+          <text x="300" y="65" fill="#a8b6ff" font-size="12" text-anchor="middle">Ingestion</text>
+          <text x="300" y="83" fill="#cfe0ff" font-size="12" text-anchor="middle">Pub/Sub · Dataflow</text>
+
+          <rect x="210" y="130" width="180" height="60" rx="10" fill="#142050" stroke="#2c3970"/>
+          <text x="300" y="155" fill="#a8b6ff" font-size="12" text-anchor="middle">Data Platform</text>
+          <text x="300" y="173" fill="#cfe0ff" font-size="12" text-anchor="middle">BigQuery · Storage</text>
+
+          <!-- AI Layer -->
+          <rect x="410" y="40" width="200" height="150" rx="10" fill="#0f1a45" stroke="#2a3a7a"/>
+          <text x="510" y="65" fill="#cfe0ff" font-size="14" text-anchor="middle">AI Layer</text>
+          <text x="510" y="90" fill="#a8b6ff" font-size="12" text-anchor="middle">Vertex AI · AutoML</text>
+          <text x="510" y="110" fill="#a8b6ff" font-size="12" text-anchor="middle">Forecast · Prescribe</text>
+          <text x="510" y="130" fill="#a8b6ff" font-size="12" text-anchor="middle">Rule Engine · What‑If</text>
+          <text x="510" y="150" fill="#a8b6ff" font-size="12" text-anchor="middle">Gemini Reasoning</text>
+
+          <!-- Apps -->
+          <rect x="630" y="40" width="310" height="60" rx="10" fill="#182257" stroke="#2e3a85"/>
+          <text x="785" y="65" fill="#cfe0ff" font-size="14" text-anchor="middle">Operator Apps & Dashboards</text>
+          <text x="785" y="83" fill="#a8b6ff" font-size="12" text-anchor="middle">Firebase · Looker</text>
+
+          <rect x="630" y="130" width="310" height="60" rx="10" fill="#182257" stroke="#2e3a85"/>
+          <text x="785" y="155" fill="#cfe0ff" font-size="14" text-anchor="middle">Agent Assistant</text>
+          <text x="785" y="173" fill="#a8b6ff" font-size="12" text-anchor="middle">Agent Builder · Gemini</text>
+
+          <!-- Arrows -->
+          <path d="M190 70 L210 70" stroke="url(#g1)" stroke-width="3"/>
+          <path d="M190 160 L210 160" stroke="url(#g1)" stroke-width="3"/>
+          <path d="M390 70 L410 70" stroke="url(#g1)" stroke-width="3"/>
+          <path d="M390 160 L410 160" stroke="url(#g1)" stroke-width="3"/>
+          <path d="M610 115 L630 70" stroke="url(#g1)" stroke-width="3"/>
+          <path d="M610 115 L630 160" stroke="url(#g1)" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:#6da8ff"></span>Data Flow</span>
+        <span><span class="dot" style="background:#a0b7ff"></span>AI Decisions</span>
+      </div>
+    </div>
+
+    <div class="card twocol">
+      <h3>Core Components</h3>
+      <ul>
+        <li><b>KPI Framework</b> — derive/track KPIs across grinding, clinkerization, quality, utilities.</li>
+        <li><b>Cross-Stage Correlation</b> — connect KPIs to surface root causes and interactions.</li>
+        <li><b>Predictive & Prescriptive Models</b> — forecast deviations and recommend corrective actions.</li>
+        <li><b>What‑If Simulator</b> — test parameter changes incl. alternative fuel mixes.</li>
+        <li><b>GenAI Reasoning</b> — explain anomalies, validate issues, and summarize trade‑offs.</li>
+        <li><b>Operator Experience</b> — dashboards, alerts, and chat‑based troubleshooting.</li>
+      </ul>
+      <div class="kpis">
+        <span class="pill">Vertex AI</span><span class="pill">BigQuery</span><span class="pill">Firebase</span><span class="pill">Agent Builder</span><span class="pill">Cloud Vision</span>
+      </div>
+    </div>
+
+    <div class="card twocol callout">
+      <h3>Benefits</h3>
+      <ul>
+        <li><b>Energy Optimization</b> — reduce kWh/ton across grinding & clinkerization.</li>
+        <li><b>Quality Consistency</b> — proactive detection & correction of deviations.</li>
+        <li><b>Sustainability</b> — maximize alternative fuel substitution & lower CO₂.</li>
+        <li><b>Operational Reliability</b> — fewer stoppages via early warnings & RCA.</li>
+        <li><b>Actionable & Explainable</b> — recommendations with rationale operators can trust.</li>
+        <li><b>Scalable</b> — plant‑agnostic, cloud‑native architecture for multi‑site rollout.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a class="btn" href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">Back to Top</a>
+  </div>
+
+  <footer>
+    © 2025 — GenAI Cement Optimization Concept · Built for hackathon presentation
+  </footer>
+</body>
+</html>
